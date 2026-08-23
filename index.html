@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بهترین دوست سال</title>
+    <title>چقدر مرا می‌شناسی؟</title>
+    <!-- استفاده از فونت زیبای وزیرمتن -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
         :root {
-            --primary: #8B5CF6; /* بنفش */
-            --secondary: #3B82F6; /* آبی */
-            --accent: #F97316; /* نارنجی */
-            --bg-color: #F3F4F6;
+            --purple: #8B5CF6;
+            --light-blue: #3B82F6;
+            --pink: #EC4899;
+            --bg-color: #FDF2F8;
             --card-bg: #FFFFFF;
             --text-main: #1F2937;
-            --text-light: #6B7280;
         }
 
         * {
@@ -21,6 +21,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Vazirmatn', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -29,17 +30,6 @@
             line-height: 1.6;
         }
 
-        /* انیمیشن‌ها */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.5s ease-out forwards;
-        }
-
-        /* ساختار اصلی */
         .container {
             max-width: 600px;
             margin: 0 auto;
@@ -49,483 +39,527 @@
             flex-direction: column;
         }
 
-        header {
-            text-align: center;
-            margin-bottom: 30px;
+        /* انیمیشن‌ها */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
         }
 
-        h1 {
-            color: var(--primary);
-            font-size: 2rem;
-            margin-bottom: 10px;
+        .view-section {
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
+        .view-section.active {
+            display: block;
+        }
+
+        /* کاردها و ظواهر عمومی */
         .card {
             background: var(--card-bg);
             border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.1);
             margin-bottom: 20px;
         }
+
+        h1, h2, h3 { text-align: center; }
+        h1 { color: var(--purple); font-size: 2rem; margin-bottom: 10px; }
+        .subtitle { text-align: center; color: #6B7280; margin-bottom: 25px; font-size: 0.95rem; }
 
         /* دکمه‌ها */
         button {
             width: 100%;
-            padding: 15px;
+            padding: 16px;
             border: none;
-            border-radius: 12px;
+            border-radius: 15px;
             font-size: 1.1rem;
             font-weight: bold;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s;
             color: white;
-            margin-top: 15px;
+            margin-bottom: 12px;
         }
-
-        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4); }
-        .btn-accent { background: var(--accent); }
-        .btn-accent:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4); }
-        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-pink { background: linear-gradient(135deg, var(--pink), #F472B6); box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3); }
+        .btn-purple { background: linear-gradient(135deg, var(--purple), var(--light-blue)); box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3); }
+        .btn-outline { background: transparent; border: 2px solid var(--purple); color: var(--purple); box-shadow: none; }
         
+        button:active { transform: scale(0.97); }
+
         input[type="text"] {
-            width: 100%;
-            padding: 15px;
-            border: 2px solid #E5E7EB;
-            border-radius: 12px;
-            font-size: 1rem;
-            margin-bottom: 20px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        input[type="text"]:focus { border-color: var(--primary); }
-
-        /* گرید علاقه‌مندی‌ها */
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .interest-item {
-            background: var(--bg-color);
-            border: 2px solid transparent;
-            border-radius: 15px;
-            padding: 15px 10px;
+            width: 100%; padding: 15px; border: 2px solid #E5E7EB; border-radius: 12px;
+            font-size: 1rem; margin-bottom: 20px; outline: none; transition: 0.3s;
             text-align: center;
+        }
+        input[type="text"]:focus { border-color: var(--pink); }
+
+        /* گرید گزینه‌ها */
+        .category-title { color: var(--light-blue); margin: 30px 0 15px; font-size: 1.2rem; border-bottom: 2px dashed #E5E7EB; padding-bottom: 10px;}
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        /* استایل عکس‌ها */
+        .option-card {
+            position: relative;
+            height: 110px;
+            border-radius: 15px;
+            background-size: cover;
+            background-position: center;
             cursor: pointer;
+            border: 3px solid transparent;
             transition: all 0.2s;
-            user-select: none;
-        }
-
-        .interest-item.selected {
-            background: rgba(139, 92, 246, 0.1);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .interest-icon { font-size: 2rem; margin-bottom: 5px; display: block; }
-
-        /* بخش سوالات */
-        .option-btn {
-            background: var(--bg-color);
-            color: var(--text-main);
-            text-align: right;
-            padding: 15px 20px;
-        }
-        .option-btn:hover { background: #E5E7EB; transform: none; box-shadow: none; }
-
-        /* پروفایل */
-        .profile-header { text-align: center; margin-bottom: 30px; }
-        .avatar {
-            width: 100px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--accent), var(--primary));
-            border-radius: 50%;
-            margin: 0 auto 15px;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 2.5rem;
-            font-weight: bold;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .option-overlay {
+            position: absolute; inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1; transition: 0.3s;
         }
 
-        .score-bar-container { margin-bottom: 15px; }
-        .score-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-weight: bold; }
-        .score-track { background: #E5E7EB; border-radius: 10px; height: 12px; overflow: hidden; }
-        .score-fill { background: linear-gradient(90deg, var(--secondary), var(--primary)); height: 100%; border-radius: 10px; transition: width 1s ease-in-out; }
+        .option-text {
+            position: relative; z-index: 2;
+            color: white; font-weight: bold; font-size: 1.1rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+            text-align: center; padding: 5px;
+        }
+
+        .option-card:hover .option-overlay { background: rgba(0, 0, 0, 0.2); }
+
+        /* استایل دایره‌های رنگی */
+        .options-grid.color-grid { grid-template-columns: repeat(4, 1fr); }
+        .color-card {
+            height: 60px; width: 60px; margin: 0 auto; border-radius: 50%;
+            cursor: pointer; border: 3px solid transparent; position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* حالت انتخاب شده */
+        .selected { border-color: var(--pink); transform: scale(0.95); }
+        .selected .option-overlay { background: rgba(236, 72, 153, 0.4); }
+        
+        .check-mark {
+            position: absolute; top: 5px; right: 5px; z-index: 3;
+            background: var(--pink); color: white; border-radius: 50%;
+            width: 24px; height: 24px; display: none;
+            align-items: center; justify-content: center; font-size: 0.8rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .selected .check-mark { display: flex; animation: popIn 0.3s; }
+
+        /* باکس لینک */
+        .link-box {
+            background: #F3F4F6; padding: 15px; border-radius: 12px;
+            word-break: break-all; font-family: monospace; font-size: 0.9rem;
+            margin-bottom: 15px; color: var(--purple); text-align: left; direction: ltr;
+        }
 
         /* لیدربورد */
         .leaderboard-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 15px;
-            background: var(--bg-color);
-            border-radius: 12px;
-            margin-bottom: 10px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px; background: #F9FAFB; border-radius: 12px; margin-bottom: 10px;
+            border-right: 4px solid var(--purple);
         }
-        .rank { font-weight: bold; color: var(--accent); font-size: 1.2rem; }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            margin-top: auto;
-            padding-top: 20px;
+        .rank-title { font-size: 0.85rem; color: var(--pink); font-weight: bold; }
+        
+        .result-circle {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; font-weight: bold; margin: 0 auto 20px;
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.4); animation: bounce 2s infinite;
         }
-        nav button { margin: 0 5px; padding: 10px; font-size: 0.9rem; }
-
-        .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <h1>🏆 بهترین دوست سال</h1>
-        <p>پروفایل خود را بسازید و دوستانتان را به چالش بکشید!</p>
-    </header>
-
-    <!-- صفحه اول: ثبت نام -->
-    <div id="step-register" class="card fade-in">
-        <h2>شروع کنیم! 🚀</h2>
-        <p style="margin: 10px 0 20px; color: var(--text-light);">نام خود را وارد کنید تا پروفایل اختصاصی شما ساخته شود.</p>
-        <input type="text" id="username" placeholder="نام شما (مثال: احمد)..." autocomplete="off">
-        <button class="btn-primary" onclick="goToInterests()">مرحله بعد</button>
-        <button class="btn-outline" onclick="showSection('step-leaderboard'); renderLeaderboard();">دیدن لیدربورد 🏆</button>
+    
+    <!-- 1. صفحه اصلی -->
+    <div id="view-home" class="view-section active card">
+        <h1>💖 چقدر مرا می‌شناسی؟</h1>
+        <p class="subtitle">تست کن که دوستانت چقدر تو را می‌شناسند!</p>
+        <img src="https://picsum.photos/seed/friends/400/200" style="width:100%; border-radius:15px; margin-bottom:20px;" alt="Friends">
+        <button class="btn-pink" onclick="startCreating()">ایجاد کوییز من ✍️</button>
+        <button class="btn-outline" onclick="showLeaderboard()">دیدن نتایج دوستان 🏆</button>
     </div>
 
-    <!-- صفحه دوم: علاقه‌مندی‌ها -->
-    <div id="step-interests" class="card hidden fade-in">
-        <h2>به چه چیزهایی علاقه داری؟ ❤️</h2>
-        <p style="margin: 10px 0 20px; color: var(--text-light);">حداقل ۲ مورد را انتخاب کن:</p>
-        <div class="interests-grid" id="interests-container">
-            <!-- با جاوااسکریپت پر می‌شود -->
-        </div>
-        <button class="btn-primary" onclick="startQuiz()">شروع آزمون مهارت‌ها</button>
-        <button class="btn-outline" onclick="showSection('step-register')">برگشت</button>
-    </div>
-
-    <!-- صفحه سوم: آزمون -->
-    <div id="step-quiz" class="card hidden fade-in">
-        <div style="display: flex; justify-content: space-between; color: var(--text-light); margin-bottom: 15px;">
-            <span id="quiz-category-icon" style="font-size: 2rem;"></span>
-            <span id="quiz-progress">سوال 1 از 3</span>
-        </div>
-        <h2 id="quiz-question" style="margin-bottom: 25px;">متن سوال در اینجا قرار می‌گیرد؟</h2>
-        <div id="quiz-options">
-            <!-- دکمه‌های گزینه‌ها -->
-        </div>
-    </div>
-
-    <!-- صفحه چهارم: پروفایل شخصی -->
-    <div id="step-profile" class="card hidden fade-in">
-        <div class="profile-header">
-            <div class="avatar" id="profile-avatar">A</div>
-            <h2 id="profile-name" style="font-size: 1.8rem;">نام کاربر</h2>
-            <p style="color: var(--primary); font-weight: bold;">⭐ بهترین دوست سال ⭐</p>
-        </div>
+    <!-- 2. صفحه ساخت کوییز -->
+    <div id="view-create" class="view-section card">
+        <h2>انتخاب علاقه‌مندی‌ها 🎯</h2>
+        <p class="subtitle">در هر بخش یک گزینه را که بیشتر دوست داری انتخاب کن.</p>
         
-        <h3 style="margin-bottom: 15px; border-bottom: 2px solid var(--bg-color); padding-bottom: 10px;">نمرات و مهارت‌ها:</h3>
-        <div id="profile-scores">
-            <!-- گراف نمرات -->
-        </div>
-
-        <div style="margin-top: 30px; text-align: center;">
-            <button class="btn-accent" onclick="shareProfile()">🔗 اشتراک‌گذاری پروفایل</button>
-        </div>
+        <div id="questions-container"></div>
+        
+        <button class="btn-purple" onclick="generateLink()" style="margin-top: 20px;">ساخت لینک اختصاصی 🔗</button>
+        <button class="btn-outline" onclick="showView('home')">برگشت</button>
     </div>
 
-    <!-- صفحه پنجم: لیدربورد -->
-    <div id="step-leaderboard" class="card hidden fade-in">
-        <h2 style="text-align: center; color: var(--primary); margin-bottom: 20px;">🏆 بهترین‌های ماه</h2>
-        <div id="leaderboard-list">
-            <!-- لیست کاربران -->
-        </div>
-        <button class="btn-primary" onclick="showSection('step-register')">ساخت پروفایل من</button>
+    <!-- 3. صفحه نمایش لینک -->
+    <div id="view-share" class="view-section card">
+        <h2>عالی! کوییز شما آماده است 🎉</h2>
+        <p class="subtitle">این لینک را کپی کن و برای دوستانت در واتساپ یا تلگرام بفرست.</p>
+        
+        <div class="link-box" id="share-link-text"></div>
+        
+        <button class="btn-pink" onclick="copyLink()">کپی کردن لینک 📋</button>
+        <button class="btn-outline" onclick="showView('home')">رفتن به صفحه اصلی</button>
     </div>
 
-    <!-- Navigation -->
-    <nav id="main-nav" class="hidden">
-        <button class="btn-outline" onclick="showSection('step-profile')">👤 پروفایل من</button>
-        <button class="btn-outline" onclick="showSection('step-leaderboard'); renderLeaderboard();">🏆 لیدربورد</button>
-        <button class="btn-outline" onclick="logout()" style="border-color: #EF4444; color: #EF4444;">🚪 خروج</button>
-    </nav>
+    <!-- 4. شروع کوییز برای دوست -->
+    <div id="view-friend-intro" class="view-section card">
+        <h1>🤔 چالش دوستی</h1>
+        <p class="subtitle">دوستت یک کوییز ساخته تا ببیند چقدر او را می‌شناسی!</p>
+        <input type="text" id="friend-name" placeholder="نام خود را بنویس (مثلاً علی)..." autocomplete="off">
+        <button class="btn-purple" onclick="startFriendQuiz()">شروع آزمون 🚀</button>
+    </div>
+
+    <!-- 5. صفحه نتیجه -->
+    <div id="view-result" class="view-section card" style="text-align: center;">
+        <h2 id="result-name">نتیجه</h2>
+        <div class="result-circle" id="result-score">100%</div>
+        <h3 id="result-title" style="color: var(--purple); margin-bottom: 20px; font-size: 1.5rem;">روح دوقلوی من! 👑</h3>
+        <p class="subtitle" id="result-desc"></p>
+        
+        <button class="btn-pink" onclick="window.location.search=''">من هم می‌خواهم کوییز بسازم! ✨</button>
+    </div>
+
+    <!-- 6. صفحه لیدربورد (نتایج دوستان) -->
+    <div id="view-leaderboard" class="view-section card">
+        <h2>🏆 نتایج دوستان</h2>
+        <p class="subtitle">ببین کی تو را بهتر می‌شناسد!</p>
+        
+        <div id="leaderboard-list"></div>
+        
+        <button class="btn-outline" onclick="showView('home')" style="margin-top: 20px;">برگشت</button>
+    </div>
 
 </div>
 
 <script>
-    // --- داده‌ها و تنظیمات اولیه ---
-    const interestsData = [
-        { id: 'game', name: 'بازی‌های کامپیوتری', icon: '🎮', q: 'پرفروش‌ترین کنسول بازی تاریخ کدام است؟', options: ['PS2', 'Xbox 360', 'Nintendo Switch'], ans: 0 },
-        { id: 'sport', name: 'ورزش و سپورت', icon: '⚽', q: 'جام جهانی فوتبال هر چند سال یک‌بار برگزار می‌شود؟', options: ['۲ سال', '۳ سال', '۴ سال'], ans: 2 },
-        { id: 'travel', name: 'سیاحت و سفر', icon: '✈️', q: 'بلندترین برج جهان (برج خلیفه) در کدام شهر است؟', options: ['دوحه', 'دبی', 'ریاض'], ans: 1 },
-        { id: 'music', name: 'موسیقی', icon: '🎵', q: 'کدام ساز دارای کلیدهای سیاه و سفید است؟', options: ['گیتار', 'پیانو', 'ویولن'], ans: 1 },
-        { id: 'art', name: 'هنر و خلاقیت', icon: '🎨', q: 'تابلوی معروف مونالیزا اثر کیست؟', options: ['پیکاسو', 'داوینچی', 'ون گوگ'], ans: 1 },
-        { id: 'food', name: 'غذا و آشپزی', icon: '🍕', q: 'ماده اصلی در تهیه خمیر پیتزا چیست؟', options: ['آرد', 'برنج', 'کچالو'], ans: 0 },
-        { id: 'movie', name: 'کتاب و فیلم', icon: '📚', q: 'مجموعه فیلم‌های هری پاتر چند قسمت است؟', options: ['۶ قسمت', '۷ قسمت', '۸ قسمت'], ans: 2 },
-        { id: 'tech', name: 'تکنولوژی', icon: '💻', q: 'زبان نشانه‌گذاری استاندارد وب‌سایت‌ها چیست؟', options: ['Python', 'HTML', 'Java'], ans: 1 },
-        { id: 'nature', name: 'طبیعت', icon: '🌿', q: 'بزرگترین اقیانوس جهان کدام است؟', options: ['اطلس', 'هند', 'آرام'], ans: 2 },
-        { id: 'fashion', name: 'مد و فشن', icon: '👗', q: 'کدام شهر به عنوان پایتخت مد جهان شناخته می‌شود؟', options: ['پاریس', 'برلین', 'مادرید'], ans: 0 }
+    // --- داده‌های سوالات ---
+    const quizData = [
+        {
+            id: 'animal', title: '🐾 حیوان مورد علاقه', type: 'image',
+            options: [
+                { id: 'dog', name: 'سگ 🐕', img: 'animal_dog_1' },
+                { id: 'cat', name: 'گربه 🐈', img: 'animal_cat_2' },
+                { id: 'horse', name: 'اسب 🐎', img: 'animal_horse_3' },
+                { id: 'rabbit', name: 'خرگوش 🐇', img: 'animal_rabbit_4' },
+                { id: 'bird', name: 'پرنده 🦜', img: 'animal_bird_5' },
+                { id: 'fish', name: 'ماهی 🐠', img: 'animal_fish_6' },
+                { id: 'lion', name: 'شیر 🦁', img: 'animal_lion_7' },
+                { id: 'fox', name: 'روباه 🦊', img: 'animal_fox_8' },
+                { id: 'wolf', name: 'گرگ 🐺', img: 'animal_wolf_9' },
+                { id: 'leopard', name: 'پلنگ 🐆', img: 'animal_leopard_0' }
+            ]
+        },
+        {
+            id: 'color', title: '🎨 رنگ مورد علاقه', type: 'color',
+            options: [
+                { id: 'red', name: 'قرمز', color: '#EF4444' }, { id: 'blue', name: 'آبی', color: '#3B82F6' },
+                { id: 'green', name: 'سبز', color: '#10B981' }, { id: 'purple', name: 'بنفش', color: '#8B5CF6' },
+                { id: 'orange', name: 'نارنجی', color: '#F97316' }, { id: 'pink', name: 'صورتی', color: '#EC4899' },
+                { id: 'yellow', name: 'زرد', color: '#F59E0B' }, { id: 'black', name: 'مشکی', color: '#1F2937' }
+            ]
+        },
+        {
+            id: 'sport', title: '⚽ سپورت مورد علاقه', type: 'image',
+            options: [
+                { id: 'football', name: 'فوتبال ⚽', img: 'sport_football_1' }, { id: 'cricket', name: 'کرکت 🏏', img: 'sport_cricket_2' },
+                { id: 'basketball', name: 'بسکتبال 🏀', img: 'sport_basket_3' }, { id: 'volleyball', name: 'والیبال 🏐', img: 'sport_volley_4' },
+                { id: 'swimming', name: 'شنا 🏊‍♂️', img: 'sport_swim_5' }, { id: 'cycling', name: 'دوچرخه 🚴‍♂️', img: 'sport_bike_6' },
+                { id: 'boxing', name: 'بوکس 🥊', img: 'sport_box_7' }, { id: 'tennis', name: 'تنیس 🎾', img: 'sport_tennis_8' }
+            ]
+        },
+        {
+            id: 'food', title: '🍕 غذای مورد علاقه', type: 'image',
+            options: [
+                { id: 'pizza', name: 'پیتزا 🍕', img: 'food_pizza_1' }, { id: 'burger', name: 'برگر 🍔', img: 'food_burger_2' },
+                { id: 'kabuli', name: 'کابلی پلو 🍛', img: 'food_rice_3' }, { id: 'mantu', name: 'منتو 🥟', img: 'food_mantu_4' },
+                { id: 'bolani', name: 'بولانی 🫓', img: 'food_bread_5' }, { id: 'samosa', name: 'سمبوسه 🥟', img: 'food_samosa_6' },
+                { id: 'kebab', name: 'کباب 🍢', img: 'food_meat_7' }, { id: 'pasta', name: 'مکرونی 🍝', img: 'food_pasta_8' }
+            ]
+        },
+        {
+            id: 'movie', title: '🎬 نوع فیلم مورد علاقه', type: 'image',
+            options: [
+                { id: 'action', name: 'اکشن 💥', img: 'movie_action_1' }, { id: 'comedy', name: 'کمدی 😂', img: 'movie_comedy_2' },
+                { id: 'horror', name: 'ترسناک 👻', img: 'movie_horror_3' }, { id: 'romance', name: 'عاشقانه ❤️', img: 'movie_love_4' },
+                { id: 'animation', name: 'انیمیشن 🐰', img: 'movie_toon_5' }, { id: 'scifi', name: 'علمی‌تخیلی 👽', img: 'movie_scifi_6' }
+            ]
+        },
+        {
+            id: 'travel', title: '🌍 جای رویایی برای سفر', type: 'image',
+            options: [
+                { id: 'dubai', name: 'دبی 🇦🇪', img: 'travel_dubai' }, { id: 'turkey', name: 'ترکیه 🇹🇷', img: 'travel_turkey' },
+                { id: 'paris', name: 'پاریس 🇫🇷', img: 'travel_paris' }, { id: 'maldives', name: 'مالدیو 🏝️', img: 'travel_island' },
+                { id: 'japan', name: 'جاپان 🇯🇵', img: 'travel_japan' }, { id: 'usa', name: 'امریکا 🇺🇸', img: 'travel_usa' },
+                { id: 'london', name: 'لندن 🇬🇧', img: 'travel_london' }, { id: 'india', name: 'هند 🇮🇳', img: 'travel_india' }
+            ]
+        },
+        {
+            id: 'music', title: '🎵 موسیقی مورد علاقه', type: 'image',
+            options: [
+                { id: 'pop', name: 'پاپ 🎤', img: 'music_pop' }, { id: 'rap', name: 'رپ 🧢', img: 'music_rap' },
+                { id: 'traditional', name: 'سنتی افغانی 🪕', img: 'music_trad' }, { id: 'remix', name: 'ریمیکس 🎧', img: 'music_remix' },
+                { id: 'relax', name: 'آرام‌بخش 🧘‍♂️', img: 'music_relax' }, { id: 'rock', name: 'راک 🎸', img: 'music_rock' }
+            ]
+        },
+        {
+            id: 'wakeup', title: '😴 وقت بیدار شدن', type: 'image',
+            options: [
+                { id: 'early', name: 'صبح زود 🌅', img: 'time_early' }, { id: 'late', name: 'دیروقت 🕰️', img: 'time_late' },
+                { id: 'noon', name: 'ظهر ☀️', img: 'time_noon' }, { id: 'depends', name: 'وابسته به روز 📅', img: 'time_depends' }
+            ]
+        }
     ];
 
-    let currentUser = { name: '', selectedInterests: [], scores: {} };
-    let currentQuizIndex = 0;
-    let quizQueue = [];
+    // --- متغیرهای سراسری ---
+    let userAnswers = {};      // جواب‌های انتخاب شده در لحظه
+    let correctAnswers = {};   // جواب‌های درست دوست (استخراج شده از لینک)
+    let isFriendMode = false;
 
-    // --- توابع کمکی (Utility) ---
-    function showSection(sectionId) {
-        const sections = ['step-register', 'step-interests', 'step-quiz', 'step-profile', 'step-leaderboard'];
-        sections.forEach(id => document.getElementById(id).classList.add('hidden'));
-        
-        const activeSection = document.getElementById(sectionId);
-        activeSection.classList.remove('hidden');
-        
-        // دوباره پخش کردن انیمیشن
-        activeSection.style.animation = 'none';
-        activeSection.offsetHeight; /* trigger reflow */
-        activeSection.style.animation = null;
+    // --- توابع پایه‌ای ---
+    function showView(viewId) {
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('view-' + viewId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
 
-        const nav = document.getElementById('main-nav');
-        if (sectionId === 'step-profile' || sectionId === 'step-leaderboard') {
-            nav.classList.remove('hidden');
-        } else {
-            nav.classList.add('hidden');
+    // --- حالت سازنده (Creator) ---
+    function startCreating() {
+        userAnswers = {};
+        isFriendMode = false;
+        renderQuestions('view-create');
+        showView('create');
+    }
+
+    function renderQuestions(containerViewId) {
+        const container = document.getElementById('questions-container');
+        if (containerViewId === 'friend-quiz-container') {
+            // اگر برای دوست است در یک کانتینر دیگر رندر می‌کنیم
+            // برای سادگی از همان کانتینر استفاده کرده و محتوا را پاک می‌کنیم
         }
-    }
-
-    function saveToLocalStorage() {
-        let users = JSON.parse(localStorage.getItem('bf_users')) || [];
-        // حذف کاربر قبلی با همین نام اگر وجود داشت تا آپدیت شود
-        users = users.filter(u => u.name !== currentUser.name);
         
-        // محاسبه میانگین کل
-        let total = 0;
-        let count = 0;
-        for(let key in currentUser.scores) { total += currentUser.scores[key]; count++; }
-        currentUser.totalAvg = count > 0 ? Math.round(total / count) : 0;
-        
-        users.push(currentUser);
-        localStorage.setItem('bf_users', JSON.stringify(users));
-        localStorage.setItem('bf_current', currentUser.name);
-    }
+        const targetContainer = document.getElementById(containerViewId === 'view-create' ? 'questions-container' : 'friend-questions-container');
+        if(!targetContainer) return;
+        targetContainer.innerHTML = '';
 
-    // --- مرحله 1: ثبت نام ---
-    function goToInterests() {
-        const nameInput = document.getElementById('username').value.trim();
-        if (nameInput.length < 2) {
-            alert('لطفاً نام خود را به درستی وارد کنید.');
-            return;
-        }
-        currentUser = { name: nameInput, selectedInterests: [], scores: {} };
-        renderInterests();
-        showSection('step-interests');
-    }
-
-    // --- مرحله 2: انتخاب علاقه‌مندی‌ها ---
-    function renderInterests() {
-        const container = document.getElementById('interests-container');
-        container.innerHTML = '';
-        
-        interestsData.forEach(item => {
-            const div = document.createElement('div');
-            div.className = 'interest-item';
-            div.innerHTML = `<span class="interest-icon">${item.icon}</span><span style="font-size: 0.9rem;">${item.name}</span>`;
+        quizData.forEach(category => {
+            const catDiv = document.createElement('div');
             
-            div.onclick = () => {
-                div.classList.toggle('selected');
-                const index = currentUser.selectedInterests.indexOf(item.id);
-                if (index > -1) {
-                    currentUser.selectedInterests.splice(index, 1);
+            const title = document.createElement('h3');
+            title.className = 'category-title';
+            title.innerText = category.title;
+            catDiv.appendChild(title);
+
+            const grid = document.createElement('div');
+            grid.className = category.type === 'color' ? 'options-grid color-grid' : 'options-grid';
+
+            category.options.forEach(opt => {
+                const card = document.createElement('div');
+                card.id = `opt-${category.id}-${opt.id}`;
+                
+                const checkMark = `<div class="check-mark">✅</div>`;
+
+                if (category.type === 'color') {
+                    card.className = 'color-card';
+                    card.style.backgroundColor = opt.color;
+                    card.innerHTML = checkMark;
                 } else {
-                    currentUser.selectedInterests.push(item.id);
+                    card.className = 'option-card';
+                    // استفاده از picsum برای عکس‌های واقعی و با کیفیت (از seed برای ثابت ماندن عکس استفاده شده)
+                    card.style.backgroundImage = `url('https://picsum.photos/seed/${opt.img}/200/200')`;
+                    card.innerHTML = `
+                        <div class="option-overlay"></div>
+                        <div class="option-text">${opt.name}</div>
+                        ${checkMark}
+                    `;
                 }
-            };
-            container.appendChild(div);
+
+                card.onclick = () => selectOption(category.id, opt.id, grid);
+                grid.appendChild(card);
+            });
+
+            catDiv.appendChild(grid);
+            targetContainer.appendChild(catDiv);
         });
     }
 
-    // --- مرحله 3: سیستم آزمون و امتیازدهی ---
-    function startQuiz() {
-        if (currentUser.selectedInterests.length < 2) {
-            alert('لطفاً حداقل ۲ مورد از علاقه‌مندی‌های خود را انتخاب کنید!');
-            return;
-        }
+    function selectOption(categoryId, optionId, gridElement) {
+        // حذف کلاس انتخاب شده از همه گزینه‌های این بخش
+        const cards = gridElement.querySelectorAll('div[id^="opt-"]');
+        cards.forEach(c => c.classList.remove('selected'));
         
-        quizQueue = currentUser.selectedInterests.map(id => interestsData.find(i => i.id === id));
-        currentQuizIndex = 0;
-        currentUser.scores = {};
+        // اضافه کردن به گزینه کلیک شده
+        document.getElementById(`opt-${categoryId}-${optionId}`).classList.add('selected');
         
-        showSection('step-quiz');
-        loadNextQuestion();
+        // ذخیره جواب
+        userAnswers[categoryId] = optionId;
     }
 
-    function loadNextQuestion() {
-        if (currentQuizIndex >= quizQueue.length) {
-            finishQuiz();
+    function generateLink() {
+        if (Object.keys(userAnswers).length < quizData.length) {
+            alert('لطفاً در تمام بخش‌ها یک گزینه را انتخاب کنید!');
             return;
         }
 
-        const qData = quizQueue[currentQuizIndex];
-        document.getElementById('quiz-category-icon').innerText = qData.icon;
-        document.getElementById('quiz-progress').innerText = `بخش ${currentQuizIndex + 1} از ${quizQueue.length} (${qData.name})`;
-        document.getElementById('quiz-question').innerText = qData.q;
+        // تبدیل جواب‌ها به یک رشته Base64 برای قرار دادن در لینک
+        const jsonStr = JSON.stringify(userAnswers);
+        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
         
-        const optionsContainer = document.getElementById('quiz-options');
-        optionsContainer.innerHTML = '';
+        const baseUrl = window.location.href.split('?')[0];
+        const shareUrl = `${baseUrl}?q=${encoded}`;
         
-        qData.options.forEach((opt, idx) => {
+        document.getElementById('share-link-text').innerText = shareUrl;
+        showView('share');
+    }
+
+    function copyLink() {
+        const link = document.getElementById('share-link-text').innerText;
+        navigator.clipboard.writeText(link).then(() => {
+            alert('لینک کپی شد! حالا در واتساپ یا مسنجر Paste کنید.');
+        }).catch(() => {
+            alert('مشکلی در کپی کردن پیش آمد. لطفاً دستی کپی کنید.');
+        });
+    }
+
+    // --- حالت دوست (Friend) ---
+    function checkUrlForQuiz() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const q = urlParams.get('q');
+        
+        if (q) {
+            try {
+                correctAnswers = JSON.parse(decodeURIComponent(escape(atob(q))));
+                showView('friend-intro');
+            } catch (e) {
+                alert('لینک نامعتبر یا خراب است.');
+                window.location.search = '';
+            }
+        }
+    }
+
+    function startFriendQuiz() {
+        const nameInput = document.getElementById('friend-name').value.trim();
+        if (nameInput.length < 2) {
+            alert('لطفاً نام خود را بنویسید.');
+            return;
+        }
+        
+        userAnswers = {}; // ریست کردن جواب‌ها برای دوست
+        isFriendMode = true;
+        
+        // ساخت کانتینر برای سوالات دوست اگر وجود نداشت
+        if(!document.getElementById('friend-questions-container')) {
+            const container = document.createElement('div');
+            container.id = 'friend-questions-container';
             const btn = document.createElement('button');
-            btn.className = 'option-btn';
-            btn.innerText = opt;
-            btn.onclick = () => handleAnswer(qData.id, idx === qData.ans);
-            optionsContainer.appendChild(btn);
-        });
-    }
-
-    function handleAnswer(categoryId, isCorrect) {
-        // امتیاز تصادفی طبیعی بین 60 تا 100 برای جواب درست، و 10 تا 40 برای جواب غلط (جهت سرگرمی)
-        const score = isCorrect ? Math.floor(Math.random() * (100 - 80 + 1)) + 80 : Math.floor(Math.random() * (50 - 20 + 1)) + 20;
-        currentUser.scores[categoryId] = score;
-        
-        currentQuizIndex++;
-        loadNextQuestion();
-    }
-
-    function finishQuiz() {
-        saveToLocalStorage();
-        renderProfile();
-        showSection('step-profile');
-    }
-
-    // --- مرحله 4: پروفایل شخصی ---
-    function renderProfile() {
-        document.getElementById('profile-name').innerText = currentUser.name;
-        document.getElementById('profile-avatar').innerText = currentUser.name.charAt(0);
-        
-        const scoresContainer = document.getElementById('profile-scores');
-        scoresContainer.innerHTML = '';
-
-        quizQueue.forEach(qData => {
-            const score = currentUser.scores[qData.id];
+            btn.className = 'btn-pink';
+            btn.innerText = 'ثبت و دیدن نتیجه 🎯';
+            btn.style.marginTop = '25px';
+            btn.onclick = submitFriendQuiz;
             
-            const barHTML = `
-                <div class="score-bar-container">
-                    <div class="score-label">
-                        <span>${qData.icon} ${qData.name}</span>
-                        <span>${score}%</span>
-                    </div>
-                    <div class="score-track">
-                        <div class="score-fill" style="width: 0%"></div>
-                    </div>
-                </div>
-            `;
-            scoresContainer.innerHTML += barHTML;
-        });
-
-        // افکت پر شدن خطوط بعد از لود صفحه
-        setTimeout(() => {
-            const fills = document.querySelectorAll('.score-fill');
-            quizQueue.forEach((qData, index) => {
-                fills[index].style.width = currentUser.scores[qData.id] + '%';
-            });
-        }, 100);
-    }
-
-    // --- اشتراک‌گذاری ---
-    function shareProfile() {
-        const text = `سلام! من در سایت "بهترین دوست سال" پروفایل ساختم. میانگین نمره مهارت‌های من ${currentUser.totalAvg} شد! 🤩 تو هم پروفایلت رو بساز!`;
-        
-        if (navigator.share) {
-            navigator.share({
-                title: 'پروفایل بهترین دوست سال',
-                text: text,
-                url: window.location.href
-            }).catch(console.error);
-        } else {
-            navigator.clipboard.writeText(text).then(() => {
-                alert('متن دعوت در حافظه کاپی شد! آن را برای دوستانتان در واتساپ یا تلگرام بفرستید.');
-            });
+            const viewDiv = document.createElement('div');
+            viewDiv.id = 'view-friend-quiz';
+            viewDiv.className = 'view-section card';
+            viewDiv.innerHTML = '<h2>دوستت چی رو انتخاب کرده؟ 🤔</h2><p class="subtitle">حدس بزن!</p>';
+            viewDiv.appendChild(container);
+            viewDiv.appendChild(btn);
+            
+            document.querySelector('.container').insertBefore(viewDiv, document.getElementById('view-result'));
         }
+
+        renderQuestions('view-friend-quiz');
+        showView('friend-quiz');
     }
 
-    // --- مرحله 5: لیدربورد ---
-    function renderLeaderboard() {
-        const users = JSON.parse(localStorage.getItem('bf_users')) || [];
-        users.sort((a, b) => b.totalAvg - a.totalAvg); // مرتب‌سازی نزولی بر اساس میانگین
-
-        const container = document.getElementById('leaderboard-list');
-        container.innerHTML = '';
-
-        if(users.length === 0) {
-            container.innerHTML = '<p style="text-align:center; color:gray;">هنوز کسی ثبت نام نکرده است.</p>';
+    function submitFriendQuiz() {
+        if (Object.keys(userAnswers).length < quizData.length) {
+            alert('لطفاً به همه سوالات جواب بده!');
             return;
         }
 
-        users.slice(0, 10).forEach((user, index) => {
-            let medal = '';
-            if (index === 0) medal = '🥇';
-            else if (index === 1) medal = '🥈';
-            else if (index === 2) medal = '🥉';
-            else medal = '🎖️';
+        let correctCount = 0;
+        let total = quizData.length;
 
-            const div = document.createElement('div');
-            div.className = 'leaderboard-item';
+        for (let key in correctAnswers) {
+            if (userAnswers[key] === correctAnswers[key]) {
+                correctCount++;
+            }
+        }
+
+        const percentage = Math.round((correctCount / total) * 100);
+        let title = "";
+
+        if (percentage === 100) title = "روح دوقلوی من! 👑";
+        else if (percentage >= 80) title = "بهترین دوستم! 🏆";
+        else if (percentage >= 60) title = "دوست خوبم! ⭐";
+        else if (percentage >= 40) title = "باید بیشتر وقت بگذریم 😄";
+        else title = "مرا اصلاً نمی‌شناسی! 😂";
+
+        const friendName = document.getElementById('friend-name').value.trim();
+
+        // ذخیره در LocalStorage برای نمایش در لیدربورد
+        let leaderboard = JSON.parse(localStorage.getItem('quiz_leaderboard')) || [];
+        leaderboard.push({ name: friendName, score: percentage, title: title, date: new Date().getTime() });
+        localStorage.setItem('quiz_leaderboard', JSON.stringify(leaderboard));
+
+        // نمایش نتیجه
+        document.getElementById('result-name').innerText = `آفرین ${friendName}!`;
+        document.getElementById('result-score').innerText = `${percentage}%`;
+        document.getElementById('result-title').innerText = title;
+        document.getElementById('result-desc').innerText = `تو ${correctCount} سوال از ${total} سوال را درست حدس زدی.`;
+
+        showView('result');
+    }
+
+    // --- لیدربورد ---
+    function showLeaderboard() {
+        const listContainer = document.getElementById('leaderboard-list');
+        listContainer.innerHTML = '';
+        
+        let leaderboard = JSON.parse(localStorage.getItem('quiz_leaderboard')) || [];
+        
+        if (leaderboard.length === 0) {
+            listContainer.innerHTML = '<p style="text-align:center; color:gray; padding:20px;">هنوز کسی امتحان نداده است.</p>';
+        } else {
+            // مرتب سازی از بیشترین به کمترین
+            leaderboard.sort((a, b) => b.score - a.score);
             
-            // هایلایت کردن خود کاربر در لیست
-            if(user.name === currentUser.name) {
-                div.style.border = '2px solid var(--primary)';
-                div.style.backgroundColor = '#F5F3FF';
-            }
-
-            div.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 15px;">
-                    <span class="rank">${medal}</span>
-                    <div style="width:40px; height:40px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; font-weight:bold;">
-                        ${user.name.charAt(0)}
+            leaderboard.forEach((entry, index) => {
+                const div = document.createElement('div');
+                div.className = 'leaderboard-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>${index + 1}. ${entry.name}</strong>
+                        <div class="rank-title">${entry.title}</div>
                     </div>
-                    <strong>${user.name}</strong>
-                </div>
-                <div style="font-weight: bold; color: var(--secondary);">
-                    ${user.totalAvg} امتیاز
-                </div>
-            `;
-            container.appendChild(div);
-        });
-    }
-
-    // --- خروج و شروع مجدد ---
-    function logout() {
-        if(confirm('آیا مطمئن هستید که می‌خواهید خارج شوید؟')) {
-            localStorage.removeItem('bf_current');
-            document.getElementById('username').value = '';
-            currentUser = { name: '', selectedInterests: [], scores: {} };
-            showSection('step-register');
+                    <div style="font-weight:bold; font-size:1.2rem; color:var(--purple);">${entry.score}%</div>
+                `;
+                listContainer.appendChild(div);
+            });
         }
+        
+        showView('leaderboard');
     }
 
-    // --- بررسی ورود قبلی هنگام لود صفحه ---
+    // بررسی اولیه هنگام لود صفحه
     window.onload = () => {
-        const savedName = localStorage.getItem('bf_current');
-        if (savedName) {
-            const users = JSON.parse(localStorage.getItem('bf_users')) || [];
-            const foundUser = users.find(u => u.name === savedName);
-            if (foundUser) {
-                currentUser = foundUser;
-                
-                // بازسازی صف سوالات برای رندر پروفایل
-                quizQueue = currentUser.selectedInterests.map(id => interestsData.find(i => i.id === id));
-                
-                renderProfile();
-                showSection('step-profile');
-                return;
-            }
-        }
-        // اگر کاربری نبود، صفحه ثبت نام نمایش داده شود
-        showSection('step-register');
+        checkUrlForQuiz();
     };
 
 </script>
